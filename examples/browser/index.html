@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="color-scheme" content="light dark" />
+		<title>Relay example</title>
+		<link rel="icon" href="../../media/logo.svg" />
+		<link rel="stylesheet" href="./styles.css" />
+		<script type="module" src="./app.ts"></script>
+	</head>
+	<body>
+		<header>
+			<img src="../../media/logo.svg" alt="" width="40" height="40" />
+			<h1>Relay example</h1>
+			<p id="status" role="status">
+				<span class="dot"></span><span id="status-text">Not connected</span>
+			</p>
+		</header>
+
+		<main>
+			<section id="setup" hidden>
+				<h2>Create a link</h2>
+				<p>
+					First, list <code id="origin"></code> under Allowed origins in the project's settings.
+				</p>
+				<form id="setup-form">
+					<label for="key">Publishable key</label>
+					<div class="row">
+						<input
+							id="key"
+							type="password"
+							autocomplete="off"
+							spellcheck="false"
+							placeholder="mbp_…"
+							aria-describedby="key-hint"
+							required
+						/>
+						<button id="create" type="submit" class="main">Create link</button>
+					</div>
+					<p id="key-hint" class="hint">
+						The console shows it once. If you lost it, roll it there. It goes to Relay and is not
+						kept.
+					</p>
+				</form>
+				<p id="setup-message" class="message" role="alert"></p>
+			</section>
+
+			<section id="stopped" hidden>
+				<h2>Stopped</h2>
+				<p id="stopped-text"></p>
+				<div class="row">
+					<button id="connect-again" type="button" class="main">Connect again</button>
+					<button id="forget" type="button">Use a new link</button>
+				</div>
+			</section>
+
+			<section id="waiting" hidden>
+				<h2>Reconnecting</h2>
+				<p><span id="waiting-why" role="status"></span> <span id="waiting-when"></span></p>
+			</section>
+
+			<div id="connected" hidden>
+				<section>
+					<h2>Way 1: private address</h2>
+					<p>Anyone who has this address can call the tools.</p>
+					<div class="row">
+						<code id="address" class="value">Waiting for Relay</code>
+						<button id="copy-address" type="button" class="copy">Copy</button>
+					</div>
+					<div class="steps">
+						<details name="way-1">
+							<summary>Claude</summary>
+							<ol>
+								<li>
+									Open
+									<a href="https://claude.ai/customize/connectors" target="_blank" rel="noreferrer"
+										>Customize, Connectors</a
+									>.
+								</li>
+								<li>Press Add, then Add custom connector.</li>
+								<li>Paste the address. For sign-in, choose No sign-in.</li>
+							</ol>
+						</details>
+						<details name="way-1">
+							<summary>ChatGPT</summary>
+							<ol>
+								<li>
+									On the web, open
+									<a href="https://chatgpt.com/plugins" target="_blank" rel="noreferrer">Plugins</a
+									>.
+								</li>
+								<li>Press the plus button, then Add custom MCP server.</li>
+								<li>Paste the address. Choose No authentication.</li>
+								<li>Accept the warning and press Create as a plugin.</li>
+								<li>Install it, then type @ in a chat to pick it.</li>
+							</ol>
+						</details>
+						<details name="way-1">
+							<summary>Claude Code</summary>
+							<p>Run this in a terminal.</p>
+							<div class="row">
+								<code id="address-command" class="value"></code>
+								<button id="copy-address-command" type="button" class="copy">Copy</button>
+							</div>
+						</details>
+					</div>
+					<div class="row">
+						<button id="rotate" type="button">Replace address</button>
+					</div>
+					<p id="address-message" class="message" role="status"></p>
+				</section>
+
+				<section>
+					<h2>Way 2: connect with a code</h2>
+					<p>Needs "Let assistants connect with a code" on in the project's settings.</p>
+					<div class="row">
+						<button id="pair" type="button">Start</button>
+					</div>
+					<div id="pair-code" hidden>
+						<p>Add this address to the assistant.</p>
+						<div class="row">
+							<code id="pair-url" class="value"></code>
+							<button id="copy-pair-url" type="button" class="copy">Copy</button>
+						</div>
+						<div class="steps">
+							<details name="way-2">
+								<summary>Claude</summary>
+								<ol>
+									<li>
+										Open
+										<a
+											href="https://claude.ai/customize/connectors"
+											target="_blank"
+											rel="noreferrer"
+											>Customize, Connectors</a
+										>.
+									</li>
+									<li>Press Add, then Add custom connector.</li>
+									<li>Paste the address. Keep the sign-in Claude picks.</li>
+									<li>Press Connect.</li>
+								</ol>
+							</details>
+							<details name="way-2">
+								<summary>ChatGPT</summary>
+								<ol>
+									<li>
+										On the web, open
+										<a href="https://chatgpt.com/plugins" target="_blank" rel="noreferrer"
+											>Plugins</a
+										>.
+									</li>
+									<li>Press the plus button, then Add custom MCP server.</li>
+									<li>Paste the address. Choose OAuth.</li>
+									<li>Accept the warning and press Create as a plugin.</li>
+									<li>Install it, then type @ in a chat to pick it.</li>
+								</ol>
+							</details>
+							<details name="way-2">
+								<summary>Claude Code</summary>
+								<p>Run this in a terminal.</p>
+								<div class="row">
+									<code id="pair-command" class="value"></code>
+									<button id="copy-pair-command" type="button" class="copy">Copy</button>
+								</div>
+								<p>Then, in Claude Code, type /mcp, pick relay-code and sign in.</p>
+							</details>
+						</div>
+						<p>Type this code on the page that opens.</p>
+						<div class="row">
+							<code id="pair-text" class="value code"></code>
+							<button id="copy-pair-text" type="button" class="copy">Copy</button>
+						</div>
+						<p id="pair-expiry" class="hint"></p>
+					</div>
+					<div id="requests" aria-live="assertive"></div>
+					<p id="pair-message" class="message" role="status"></p>
+
+					<h3 id="assistants-title" tabindex="-1">Connected with a code</h3>
+					<ul id="assistants"></ul>
+				</section>
+
+				<section>
+					<h2>Both ways</h2>
+					<div class="row">
+						<button id="pause" type="button">Pause</button>
+						<button id="revoke" type="button" class="danger">End link</button>
+					</div>
+					<p id="link-message" class="message" role="status"></p>
+				</section>
+			</div>
+
+			<section>
+				<h2>Notes</h2>
+				<p>Ask the assistant to list the notes, or to add one.</p>
+				<ul id="notes"></ul>
+			</section>
+
+			<section>
+				<h2>Calls and errors</h2>
+				<ol id="activity" aria-live="polite"></ol>
+			</section>
+		</main>
+	</body>
+</html>

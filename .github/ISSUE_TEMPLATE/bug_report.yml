@@ -1,0 +1,38 @@
+name: Bug report
+description: Something the client does wrong
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Never paste a project key, a link token or an MCP address. Each one is a credential.
+  - type: input
+    id: relay-version
+    attributes:
+      label: "@mbalawi/relay version"
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: input
+    id: runtime
+    attributes:
+      label: Where it runs, with its version
+      placeholder: "Chrome 143, Bun 1.4.0 or Node.js 22.12"
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal code that reproduces the problem
+      description: One tool is usually enough.
+      render: ts
+      placeholder: |
+        import { createRelayApp, tool } from "@mbalawi/relay";
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected vs actual
+      description: Include the close code from onClose and the error from onError when there is one.
+    validations:
+      required: true

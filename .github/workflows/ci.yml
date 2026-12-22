@@ -1,0 +1,88 @@
+name: CI
+
+# Every action is pinned by full commit SHA; the comment names its release.
+# Dependabot (monthly) bumps the SHA and the comment together.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        # The lowest supported version of each runtime, then the newest.
+        include:
+          - bun: "1.4.0"
+            node: "22.12.0"
+          - bun: "latest"
+            node: "26"
+    # Linux only: the client is plain JavaScript over WebSocket and fetch, with
+    # no file, process or shell code that differs by system.
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: ${{ matrix.bun }}
+
+      # Node only runs the packed package in the smoke check.
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ matrix.node }}
+          package-manager-cache: false
+
+      - name: Install
+        run: bun install --frozen-lockfile
+        timeout-minutes: 5
+
+      - name: Typecheck
+        run: bun run typecheck
+
+      - name: Lint
+        run: bun run lint
+
+      - name: Test
+        run: bun run test
+        timeout-minutes: 5
+
+      - name: Build
+        run: bun run build
+
+      # Every exports target is in the tarball, and no source map.
+      - name: Inspect the packed package
+        run: bun run check-pack
+
+      # A clean install of the tarball, used in Bun and Node, type-checked and
+      # bundled for the browser.
+      - name: Use the packed package
+        run: bun run smoke
+        timeout-minutes: 5
+
+  # The one required check (ruleset protect-main): green only when every
+  # matrix job passed, so the matrix can change without editing the ruleset.
+  ci:
+    if: always()
+    needs: [test]
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Every test job passed
+        env:
+          RESULT: ${{ needs.test.result }}
+        run: |
+          echo "test matrix: $RESULT"
+          test "$RESULT" = success

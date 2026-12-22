@@ -1,0 +1,7 @@
+{
+	"extends": "../tsconfig.json",
+	"compilerOptions": {
+		"paths": { "@mbalawi/relay": ["../src/index.ts"], "@mbalawi/relay/mcp": ["../src/mcp.ts"] }
+	},
+	"include": ["."]
+}

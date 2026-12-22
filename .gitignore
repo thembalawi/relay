@@ -1,0 +1,11 @@
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+.env
+.env.*
+*.tgz
+pack/
+examples/mcp-server/link.json
+.claude/settings.local.json
+CLAUDE.local.md

@@ -1,0 +1,7 @@
+{
+	"$schema": "./node_modules/oxfmt/configuration_schema.json",
+	"useTabs": true,
+	"objectWrap": "collapse",
+	"sortImports": true,
+	"ignorePatterns": ["*.md", "examples/docs/*.ts", "wire-samples.json"]
+}

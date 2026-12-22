@@ -1,0 +1,288 @@
+:root {
+	color-scheme: light dark;
+	--ink: light-dark(#121315, #f2efea);
+	--paper: light-dark(#f2efea, #121315);
+	--sheet: light-dark(#fffdfa, #1c1d20);
+	--quiet: light-dark(#5b595a, #aca8a4);
+	--line: light-dark(#d6d1c9, #35363a);
+	--live: light-dark(#2f52e5, #8fa3ff);
+	--danger: light-dark(#a3262a, #ff9b97);
+}
+
+* {
+	box-sizing: border-box;
+}
+
+[hidden] {
+	display: none !important;
+}
+
+body {
+	margin: 0 auto;
+	padding: 24px 16px 64px;
+	max-width: 720px;
+	background: var(--paper);
+	color: var(--ink);
+	font:
+		16px/1.5 "Schibsted Grotesk",
+		system-ui,
+		sans-serif;
+}
+
+header {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px;
+	margin-bottom: 24px;
+}
+
+header img {
+	border-radius: 22%;
+}
+
+h1,
+h2,
+h3 {
+	margin: 0;
+	line-height: 1.25;
+}
+
+h1 {
+	font-size: 22px;
+}
+
+h2 {
+	font-size: 18px;
+}
+
+h3 {
+	margin-top: 8px;
+	font-size: 16px;
+}
+
+p {
+	margin: 0;
+}
+
+#status {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-left: auto;
+	color: var(--quiet);
+}
+
+.dot {
+	width: 10px;
+	height: 10px;
+	border: 2px solid var(--quiet);
+	border-radius: 50%;
+}
+
+#status.live {
+	color: var(--ink);
+}
+
+#status.live .dot {
+	border-color: var(--live);
+	background: var(--live);
+}
+
+main,
+#connected {
+	display: grid;
+	gap: 16px;
+}
+
+section {
+	display: grid;
+	gap: 12px;
+	min-width: 0;
+	padding: 20px;
+	border: 1px solid var(--line);
+	border-radius: 12px;
+	background: var(--sheet);
+}
+
+form,
+#pair-code,
+#requests {
+	display: grid;
+	gap: 8px;
+}
+
+.row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+label {
+	font-weight: 600;
+}
+
+input,
+button {
+	min-height: 44px;
+	padding: 8px 16px;
+	border: 1px solid var(--quiet);
+	border-radius: 8px;
+	background: transparent;
+	color: inherit;
+	font: inherit;
+}
+
+input {
+	flex: 1 1 200px;
+	min-width: 0;
+}
+
+button {
+	font-weight: 600;
+	cursor: pointer;
+}
+
+/* Wide enough for every label it shows, so a press moves nothing. */
+button.copy {
+	width: 104px;
+	padding-inline: 8px;
+}
+
+button.main {
+	border-color: var(--ink);
+	background: var(--ink);
+	color: var(--sheet);
+}
+
+button.danger {
+	border-color: var(--danger);
+	color: var(--danger);
+}
+
+button:disabled {
+	opacity: 0.5;
+	cursor: default;
+}
+
+:focus-visible {
+	outline: 3px solid var(--live);
+	outline-offset: 2px;
+}
+
+code {
+	font-family: "IBM Plex Mono", ui-monospace, monospace;
+	font-size: 14px;
+	overflow-wrap: anywhere;
+}
+
+.value {
+	flex: 1 1 200px;
+	min-width: 0;
+	padding: 10px 12px;
+	border: 1px solid var(--line);
+	border-radius: 8px;
+	user-select: all;
+}
+
+.value.code {
+	font-size: 22px;
+	letter-spacing: 0.08em;
+}
+
+.hint,
+li small {
+	color: var(--quiet);
+	font-size: 14px;
+}
+
+.message:empty {
+	display: none;
+}
+
+.message.failed {
+	color: var(--danger);
+}
+
+.request {
+	display: grid;
+	gap: 8px;
+	padding: 16px;
+	border: 2px solid var(--ink);
+	border-radius: 8px;
+}
+
+.caution {
+	color: var(--danger);
+	font-weight: 600;
+}
+
+a {
+	color: inherit;
+}
+
+.steps {
+	display: grid;
+	gap: 8px;
+}
+
+summary {
+	padding: 10px 0;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+details {
+	border-top: 1px solid var(--line);
+}
+
+details .row,
+details p {
+	margin-bottom: 12px;
+}
+
+.steps ol {
+	display: block;
+	margin-bottom: 12px;
+	padding-left: 24px;
+	list-style: decimal;
+}
+
+.steps li {
+	display: list-item;
+	padding: 4px 0;
+	border: 0;
+}
+
+ul,
+ol {
+	display: grid;
+	gap: 8px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+li {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 4px 12px;
+	padding-top: 8px;
+	border-top: 1px solid var(--line);
+	overflow-wrap: anywhere;
+}
+
+li > span {
+	flex: 1 1 200px;
+	min-width: 0;
+}
+
+li small {
+	display: block;
+}
+
+li.failed strong {
+	color: var(--danger);
+}

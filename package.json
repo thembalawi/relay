@@ -1,0 +1,83 @@
+{
+	"name": "@mbalawi/relay",
+	"version": "0.1.0-rc.0",
+	"description": "Let AI assistants call tools in your app, with no server to run.",
+	"keywords": [
+		"ai-assistant",
+		"claude",
+		"mcp",
+		"model-context-protocol",
+		"relay",
+		"tools",
+		"websocket"
+	],
+	"homepage": "https://mbalawi.com/relay",
+	"bugs": {
+		"url": "https://github.com/thembalawi/relay/issues"
+	},
+	"license": "MIT",
+	"author": "mbalawi (https://mbalawi.com)",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/thembalawi/relay.git"
+	},
+	"files": [
+		"dist",
+		"skills",
+		"wire-samples.json"
+	],
+	"type": "module",
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"default": "./dist/index.js"
+		},
+		"./mcp": {
+			"types": "./dist/mcp.d.ts",
+			"default": "./dist/mcp.js"
+		},
+		"./reference.json": "./dist/reference.json",
+		"./wire-samples.json": "./wire-samples.json",
+		"./package.json": "./package.json"
+	},
+	"publishConfig": {
+		"access": "public"
+	},
+	"scripts": {
+		"example": "bun examples/browser/serve.ts",
+		"typecheck": "bunx --bun tsc --noEmit && bunx --bun tsc --noEmit -p tsconfig.build.json && bunx --bun tsc --noEmit -p examples",
+		"lint": "bunx --bun oxlint && bunx --bun oxfmt --check",
+		"fix": "bunx --bun oxlint --fix && bunx --bun oxfmt",
+		"test": "bun test",
+		"build": "bun scripts/build.ts && bun scripts/reference.ts",
+		"skill": "bun scripts/skill.ts",
+		"check-pack": "bun scripts/check-pack.ts",
+		"smoke": "bun scripts/smoke.ts",
+		"verify": "bun run typecheck && bun run lint && bun run test && bun run build && bun run check-pack && bun run smoke",
+		"prepublishOnly": "bun run build"
+	},
+	"devDependencies": {
+		"@modelcontextprotocol/server": "2.4.0",
+		"@types/bun": "1.4.0",
+		"oxfmt": "0.82.0",
+		"oxlint": "1.97.0",
+		"oxlint-tsgolint": "7.0.2009",
+		"typescript": "6.0.3",
+		"zod": "4.6.7"
+	},
+	"peerDependencies": {
+		"@modelcontextprotocol/server": "^2.0.0",
+		"zod": "^4.2.0"
+	},
+	"peerDependenciesMeta": {
+		"@modelcontextprotocol/server": {
+			"optional": true
+		},
+		"zod": {
+			"optional": true
+		}
+	},
+	"engines": {
+		"node": ">=22.12"
+	}
+}

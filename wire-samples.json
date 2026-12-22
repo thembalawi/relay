@@ -1,0 +1,553 @@
+{
+	"protocol": 1,
+	"appFrames": [
+		{
+			"type": "hello",
+			"protocol": 1,
+			"token": "mbl_AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+			"app": {
+				"name": "Notes",
+				"version": "1.2.0"
+			},
+			"instructions": "Use say to show text to the person.",
+			"tools": [
+				{
+					"name": "say",
+					"title": "Say",
+					"description": "Show a line of text in the app.",
+					"inputSchema": {
+						"type": "object",
+						"properties": {
+							"text": {
+								"type": "string",
+								"maxLength": 200
+							}
+						},
+						"required": [
+							"text"
+						],
+						"additionalProperties": false
+					},
+					"annotations": {
+						"readOnlyHint": false,
+						"destructiveHint": false,
+						"openWorldHint": false
+					}
+				},
+				{
+					"name": "count_notes",
+					"description": "Count the notes in the app.",
+					"inputSchema": {
+						"type": "object",
+						"properties": {}
+					},
+					"outputSchema": {
+						"type": "object",
+						"properties": {
+							"count": {
+								"type": "integer"
+							}
+						},
+						"required": [
+							"count"
+						]
+					},
+					"annotations": {
+						"readOnlyHint": true,
+						"destructiveHint": false,
+						"openWorldHint": false,
+						"idempotentHint": true
+					}
+				}
+			]
+		},
+		{
+			"type": "hello",
+			"protocol": 1,
+			"token": "mbl_AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+			"app": {
+				"name": "Notes",
+				"version": "1.2.0"
+			},
+			"tools": [
+				{
+					"name": "say",
+					"title": "Say",
+					"description": "Show a line of text in the app.",
+					"inputSchema": {
+						"type": "object",
+						"properties": {
+							"text": {
+								"type": "string",
+								"maxLength": 200
+							}
+						},
+						"required": [
+							"text"
+						],
+						"additionalProperties": false
+					},
+					"annotations": {
+						"readOnlyHint": false,
+						"destructiveHint": false,
+						"openWorldHint": false
+					}
+				}
+			]
+		},
+		{
+			"type": "tools-update",
+			"id": "u1",
+			"tools": [
+				{
+					"name": "count_notes",
+					"description": "Count the notes in the app.",
+					"inputSchema": {
+						"type": "object",
+						"properties": {}
+					},
+					"outputSchema": {
+						"type": "object",
+						"properties": {
+							"count": {
+								"type": "integer"
+							}
+						},
+						"required": [
+							"count"
+						]
+					},
+					"annotations": {
+						"readOnlyHint": true,
+						"destructiveHint": false,
+						"openWorldHint": false,
+						"idempotentHint": true
+					}
+				}
+			]
+		},
+		{
+			"type": "tools-update",
+			"id": "u2",
+			"instructions": "Use count_notes before you add a note.",
+			"tools": [
+				{
+					"name": "count_notes",
+					"description": "Count the notes in the app.",
+					"inputSchema": {
+						"type": "object",
+						"properties": {}
+					},
+					"outputSchema": {
+						"type": "object",
+						"properties": {
+							"count": {
+								"type": "integer"
+							}
+						},
+						"required": [
+							"count"
+						]
+					},
+					"annotations": {
+						"readOnlyHint": true,
+						"destructiveHint": false,
+						"openWorldHint": false,
+						"idempotentHint": true
+					}
+				}
+			]
+		},
+		{
+			"type": "result",
+			"id": "c1",
+			"content": [
+				{
+					"type": "text",
+					"text": "Shown."
+				}
+			]
+		},
+		{
+			"type": "result",
+			"id": "c2",
+			"content": [
+				{
+					"type": "text",
+					"text": "3"
+				}
+			],
+			"structuredContent": {
+				"count": 3
+			}
+		},
+		{
+			"type": "result",
+			"id": "c3",
+			"content": [
+				{
+					"type": "text",
+					"text": "No note has that name."
+				}
+			],
+			"isError": true
+		},
+		{
+			"type": "result",
+			"id": "c4",
+			"content": [
+				{
+					"type": "image",
+					"data": "iVBORw0KGgo=",
+					"mimeType": "image/png"
+				},
+				{
+					"type": "resource_link",
+					"uri": "https://example.com/notes/1",
+					"name": "note-1"
+				}
+			]
+		},
+		{
+			"type": "error",
+			"id": "c5",
+			"message": "The note store is locked."
+		},
+		{
+			"type": "ping"
+		},
+		{
+			"type": "link-rotate",
+			"id": "k1"
+		},
+		{
+			"type": "link-pause",
+			"id": "k2"
+		},
+		{
+			"type": "link-resume",
+			"id": "k3"
+		},
+		{
+			"type": "link-revoke",
+			"id": "k4"
+		},
+		{
+			"type": "pair-start",
+			"id": "p1"
+		},
+		{
+			"type": "pair-approve",
+			"id": "p2",
+			"requestId": "Zm9vYmFyYmF6cXV4MTIzNA",
+			"allow": true
+		},
+		{
+			"type": "pair-approve",
+			"id": "p3",
+			"requestId": "Zm9vYmFyYmF6cXV4MTIzNA",
+			"allow": false
+		},
+		{
+			"type": "connection-revoke",
+			"id": "p4",
+			"connectionId": "0193e3a0-7c2a-7cc1-9b6e-3f1c2d4e5f62"
+		}
+	],
+	"serverFrames": [
+		{
+			"type": "ready",
+			"protocol": 1,
+			"linkId": "0193e3a0-7c2a-7cc1-9b6e-3f1c2d4e5f60",
+			"paused": false,
+			"mcpUrl": "https://api.mbalawi.com/relay/v1/mcp/mbu_BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+			"limits": {
+				"callTimeoutSeconds": 110,
+				"resultMaxBytes": 131072,
+				"toolsMax": 64,
+				"manifestMaxBytes": 65536,
+				"inFlightMax": 8
+			}
+		},
+		{
+			"type": "call",
+			"id": "c1",
+			"tool": "say",
+			"arguments": {
+				"text": "Hello"
+			},
+			"deadline": "2026-12-10T12:01:50.000Z",
+			"host": {
+				"name": "claude-ai"
+			}
+		},
+		{
+			"type": "call",
+			"id": "c2",
+			"tool": "count_notes",
+			"arguments": {},
+			"deadline": "2026-12-10T12:01:50.000Z",
+			"host": null
+		},
+		{
+			"type": "cancel",
+			"id": "c1",
+			"reason": "host"
+		},
+		{
+			"type": "cancel",
+			"id": "c2",
+			"reason": "timeout"
+		},
+		{
+			"type": "cancel",
+			"id": "c3",
+			"reason": "restart"
+		},
+		{
+			"type": "pong"
+		},
+		{
+			"type": "tools-updated",
+			"id": "u1",
+			"hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+		},
+		{
+			"type": "link-rotated",
+			"id": "k1",
+			"mcpUrl": "https://api.mbalawi.com/relay/v1/mcp/mbu_BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB"
+		},
+		{
+			"type": "link-rotated",
+			"id": null,
+			"mcpUrl": "https://api.mbalawi.com/relay/v1/mcp/mbu_BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB"
+		},
+		{
+			"type": "link-state",
+			"id": "k2",
+			"paused": true
+		},
+		{
+			"type": "link-state",
+			"id": null,
+			"paused": false
+		},
+		{
+			"type": "link-revoked"
+		},
+		{
+			"type": "going-away",
+			"reason": "restart",
+			"retryAfterMs": 12000
+		},
+		{
+			"type": "error",
+			"id": null,
+			"code": "invalid-message",
+			"message": "frame is not valid JSON"
+		},
+		{
+			"type": "error",
+			"id": "c1",
+			"code": "invalid-result",
+			"message": "result is larger than 128 KiB"
+		},
+		{
+			"type": "error",
+			"id": "c9",
+			"code": "unknown-call",
+			"message": "no call has this id"
+		},
+		{
+			"type": "error",
+			"id": "k1",
+			"code": "rate-limited",
+			"message": "too many link commands"
+		},
+		{
+			"type": "error",
+			"id": "p1",
+			"code": "pairing-off",
+			"message": "assistants cannot connect to this project with a code"
+		},
+		{
+			"type": "pair-code",
+			"id": "p1",
+			"pairCode": "K7QM2-XPA4T",
+			"expiresAt": "2026-12-10T12:10:00.000Z",
+			"pairUrl": "https://api.mbalawi.com/relay/v1/mcp/p/0193e3a0-7c2a-7cc1-9b6e-3f1c2d4e5f61"
+		},
+		{
+			"type": "pair-code",
+			"id": null,
+			"pairCode": "K7QM2-XPA4T",
+			"expiresAt": "2026-12-10T12:10:00.000Z",
+			"pairUrl": "https://api.mbalawi.com/relay/v1/mcp/p/0193e3a0-7c2a-7cc1-9b6e-3f1c2d4e5f61"
+		},
+		{
+			"type": "pair-request",
+			"requestId": "Zm9vYmFyYmF6cXV4MTIzNA",
+			"client": "claude",
+			"network": "same",
+			"expiresAt": "2026-12-10T12:10:00.000Z"
+		},
+		{
+			"type": "pair-request",
+			"requestId": "Zm9vYmFyYmF6cXV4MTIzNA",
+			"client": "chatgpt",
+			"network": "different",
+			"expiresAt": "2026-12-10T12:10:00.000Z"
+		},
+		{
+			"type": "pair-request",
+			"requestId": "Zm9vYmFyYmF6cXV4MTIzNA",
+			"client": "claude-code",
+			"network": "unknown",
+			"expiresAt": "2026-12-10T12:10:00.000Z"
+		},
+		{
+			"type": "connections",
+			"id": "p4",
+			"items": []
+		},
+		{
+			"type": "connections",
+			"id": null,
+			"items": [
+				{
+					"connectionId": "0193e3a0-7c2a-7cc1-9b6e-3f1c2d4e5f62",
+					"client": "claude",
+					"createdAt": "2026-12-10T12:00:00.000Z",
+					"lastUsedAt": "2026-12-10T13:00:00.000Z"
+				}
+			]
+		}
+	],
+	"invalidServerFrames": [
+		{
+			"name": "a ready without limits",
+			"frame": {
+				"type": "ready",
+				"protocol": 1,
+				"linkId": "0193e3a0-7c2a-7cc1-9b6e-3f1c2d4e5f60",
+				"paused": false,
+				"mcpUrl": "https://api.mbalawi.com/relay/v1/mcp/mbu_BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB"
+			}
+		},
+		{
+			"name": "a call without a deadline",
+			"frame": {
+				"type": "call",
+				"id": "c1",
+				"tool": "say",
+				"arguments": {},
+				"host": null
+			}
+		},
+		{
+			"name": "a cancel without a reason",
+			"frame": {
+				"type": "cancel",
+				"id": "c1"
+			}
+		},
+		{
+			"name": "a going-away hint under 8 seconds",
+			"frame": {
+				"type": "going-away",
+				"reason": "restart",
+				"retryAfterMs": 7999
+			}
+		},
+		{
+			"name": "an error without a code",
+			"frame": {
+				"type": "error",
+				"id": null,
+				"message": "x"
+			}
+		},
+		{
+			"name": "an app frame sent by Relay",
+			"frame": {
+				"type": "ping"
+			}
+		},
+		{
+			"name": "a pairing code in lowercase",
+			"frame": {
+				"type": "pair-code",
+				"id": "p1",
+				"pairCode": "k7qm2-xpa4t",
+				"expiresAt": "2026-12-10T12:10:00.000Z",
+				"pairUrl": "https://api.mbalawi.com/relay/v1/mcp/p/0193e3a0-7c2a-7cc1-9b6e-3f1c2d4e5f61"
+			}
+		},
+		{
+			"name": "a pairing code without its hyphen",
+			"frame": {
+				"type": "pair-code",
+				"id": "p1",
+				"pairCode": "K7QM2XPA4T",
+				"expiresAt": "2026-12-10T12:10:00.000Z",
+				"pairUrl": "https://api.mbalawi.com/relay/v1/mcp/p/0193e3a0-7c2a-7cc1-9b6e-3f1c2d4e5f61"
+			}
+		},
+		{
+			"name": "a pairing code holding a look-alike letter",
+			"frame": {
+				"type": "pair-code",
+				"id": "p1",
+				"pairCode": "K7QMO-XPA4T",
+				"expiresAt": "2026-12-10T12:10:00.000Z",
+				"pairUrl": "https://api.mbalawi.com/relay/v1/mcp/p/0193e3a0-7c2a-7cc1-9b6e-3f1c2d4e5f61"
+			}
+		},
+		{
+			"name": "a pairing code without an address",
+			"frame": {
+				"type": "pair-code",
+				"id": "p1",
+				"pairCode": "K7QM2-XPA4T",
+				"expiresAt": "2026-12-10T12:10:00.000Z"
+			}
+		},
+		{
+			"name": "a connections list without its id",
+			"frame": {
+				"type": "connections",
+				"items": []
+			}
+		},
+		{
+			"name": "a connection without its last use",
+			"frame": {
+				"type": "connections",
+				"id": null,
+				"items": [
+					{
+						"connectionId": "0193e3a0-7c2a-7cc1-9b6e-3f1c2d4e5f62",
+						"client": "claude",
+						"createdAt": "2026-12-10T12:00:00.000Z"
+					}
+				]
+			}
+		},
+		{
+			"name": "a pairing frame sent by the app",
+			"frame": {
+				"type": "pair-start",
+				"id": "p1"
+			}
+		},
+		{
+			"name": "a pairing request without a network hint",
+			"frame": {
+				"type": "pair-request",
+				"requestId": "Zm9vYmFyYmF6cXV4MTIzNA",
+				"client": "claude",
+				"expiresAt": "2026-12-10T12:10:00.000Z"
+			}
+		}
+	]
+}
