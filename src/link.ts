@@ -8,7 +8,7 @@ export interface RelayLinkOptions {
 	/** A name for the link in the console, such as the device, up to 80 characters. */
 	label?: string;
 	/**
-	 * The Relay API's origin.
+	 * The Relay API's origin. With another origin, pass the link's `socketUrl` to the app too.
 	 * @default "https://api.mbalawi.com"
 	 */
 	apiUrl?: string;

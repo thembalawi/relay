@@ -74,7 +74,7 @@ createRelayApp({
 
 ## Connect with a code
 
-For Claude, Claude Code and ChatGPT, instead of the private address. The project must allow it ("Let assistants connect with a code" in its settings). Nothing is asked until the app calls `startPairing()`.
+For Claude, Claude Code and ChatGPT, instead of the private address. It is on in a new project; "Let assistants connect with a code" in the project's settings switches it. Nothing is asked until the app calls `startPairing()`.
 
 ```ts
 import { createRelayApp, type RelayAppTool, RelayPairNetworkEnum } from "@mbalawi/relay";

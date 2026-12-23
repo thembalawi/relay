@@ -514,7 +514,7 @@ What `createLink` takes.
 | --- | --- | --- |
 | `key` | `string` | The project's publishable key (`mbp_`), or its secret key (`mbk_`) on a server. |
 | `label?` | `string` | A name for the link in the console, such as the device, up to 80 characters. |
-| `apiUrl?` | `string` | The Relay API's origin. Default: `"https://api.mbalawi.com"`. |
+| `apiUrl?` | `string` | The Relay API's origin. With another origin, pass the link's `socketUrl` to the app too. Default: `"https://api.mbalawi.com"`. |
 | `fetch?` | `typeof fetch` | A `fetch` to use instead of the global one. |
 
 #### `RelayAppTool`

@@ -114,7 +114,7 @@ Relay may add error codes, cancel reasons, assistants and network hints. Those v
 
 A person can also connect Claude, Claude Code or ChatGPT without a private address. The app shows its own address and a code. The person adds the address to the assistant, types the code on the page that opens, and presses Allow in the app.
 
-Switch on "Let assistants connect with a code" in the project's settings first. Nothing is asked, and no code exists, until the app calls `startPairing()`.
+It is on in a new project; "Let assistants connect with a code" in the project's settings switches it. Nothing is asked, and no code exists, until the app calls `startPairing()`.
 
 ```ts
 import { createRelayApp, type RelayAppTool, RelayPairNetworkEnum } from "@mbalawi/relay";
