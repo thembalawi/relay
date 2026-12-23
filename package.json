@@ -1,6 +1,6 @@
 {
 	"name": "@mbalawi/relay",
-	"version": "0.1.0-rc.0",
+	"version": "0.1.0",
 	"description": "Let AI assistants call tools in your app, with no server to run.",
 	"keywords": [
 		"ai-assistant",
